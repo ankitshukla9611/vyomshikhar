@@ -1,1003 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VyomShikhar | Literary World</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#173b2e">
+<title>VyomShikhar | The Book Addict's Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-:root{
-    --green:#244b3b;
-    --deep:#173629;
-    --gold:#b58a4a;
-    --cream:#f8f6ef;
-    --paper:#fffefa;
-    --text:#29372e;
-    --muted:#788078;
-}
-
-body{
-    font-family:'DM Sans',sans-serif;
-    background:var(--cream);
-    color:var(--text);
-}
-
-button,input{
-    font:inherit;
-}
-
-button{
-    cursor:pointer;
-}
-
-.container{
-    width:90%;
-    max-width:1250px;
-    margin:auto;
-}
-
-/* HERO */
-
-.hero{
-    min-height:430px;
-    background:
-    linear-gradient(90deg,rgba(17,48,35,.95),rgba(17,48,35,.67)),
-    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1800')
-    center/cover;
-
-    display:flex;
-    align-items:center;
-    color:white;
-    padding:75px 0;
-}
-
-.hero-content{
-    max-width:750px;
-}
-
-.eyebrow{
-    color:#dfc18b;
-    letter-spacing:4px;
-    font-size:12px;
-    text-transform:uppercase;
-    margin-bottom:22px;
-}
-
-.hero h1{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(38px,6vw,68px);
-    line-height:1.15;
-    margin-bottom:20px;
-}
-
-.hero p{
-    color:#e0e9e2;
-    line-height:1.9;
-    font-size:16px;
-    max-width:650px;
-}
-
-.hero-btn{
-    display:inline-block;
-    margin-top:28px;
-    padding:14px 27px;
-    background:#d4b47b;
-    color:#193728;
-    border-radius:4px;
-    text-decoration:none;
-    font-weight:700;
-}
-
-/* INTRO */
-
-.intro{
-    text-align:center;
-    padding:75px 15px 35px;
-}
-
-.section-label{
-    color:var(--gold);
-    text-transform:uppercase;
-    letter-spacing:3px;
-    font-size:12px;
-    font-weight:700;
-}
-
-.intro h2,.section-heading h2{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(29px,4vw,43px);
-    margin:13px 0;
-    color:var(--deep);
-}
-
-.intro p{
-    max-width:680px;
-    margin:auto;
-    color:var(--muted);
-    line-height:1.8;
-}
-
-/* FOUR WORLDS */
-
-.world-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    padding:35px 0 75px;
-}
-
-.world-card{
-    background:var(--paper);
-    padding:30px 23px;
-    border:1px solid #e9e4d8;
-    border-radius:12px;
-    transition:.3s;
-}
-
-.world-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px #263e2914;
-}
-
-.world-icon{
-    width:52px;
-    height:52px;
-    display:grid;
-    place-items:center;
-    background:#edf1e9;
-    border-radius:50%;
-    font-size:24px;
-    margin-bottom:22px;
-}
-
-.world-card h3{
-    font-family:'Playfair Display',serif;
-    font-size:22px;
-    margin-bottom:12px;
-}
-
-.world-card p{
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.8;
-}
-
-.world-card a{
-    display:inline-block;
-    margin-top:20px;
-    color:var(--green);
-    font-weight:700;
-    text-decoration:none;
-}
-
-/* COMMON SECTIONS */
-
-.library-section{
-    padding:75px 0;
-}
-
-.section-heading{
-    margin-bottom:30px;
-}
-
-.section-heading p{
-    color:var(--muted);
-    line-height:1.8;
-    max-width:700px;
-}
-
-.book-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:22px;
-}
-
-.book-card{
-    background:var(--paper);
-    border-radius:10px;
-    overflow:hidden;
-    border:1px solid #e9e4d8;
-    transition:.3s;
-}
-
-.book-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 15px 30px #263e2914;
-}
-
-.book-cover{
-    height:225px;
-    width:100%;
-    object-fit:cover;
-    background:#e8e2d5;
-}
-
-.book-info{
-    padding:20px;
-}
-
-.book-category{
-    font-size:11px;
-    color:var(--gold);
-    letter-spacing:2px;
-    font-weight:700;
-    text-transform:uppercase;
-}
-
-.book-info h3{
-    font-family:'Playfair Display',serif;
-    font-size:21px;
-    margin:12px 0 8px;
-}
-
-.book-info p{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.7;
-}
-
-.book-actions{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin-top:18px;
-}
-
-.read-btn{
-    background:var(--green);
-    color:white;
-    border:0;
-    padding:10px 15px;
-    border-radius:4px;
-    font-size:12px;
-}
-
-.fav-btn{
-    background:#f4eee4;
-    color:#7c5940;
-    border:0;
-    padding:9px 12px;
-    border-radius:4px;
-}
-
-/* BOOK ADDICTED */
-
-.addicted{
-    background:#f0eee5;
-}
-
-/* NOVEL NOTES */
-
-.notes{
-    background:#fffefa;
-}
-
-.note-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-.note-card{
-    background:#f8f5ec;
-    padding:30px;
-    border-left:4px solid var(--gold);
-    border-radius:5px;
-}
-
-.note-card span{
-    color:var(--gold);
-    font-size:12px;
-    letter-spacing:2px;
-    font-weight:bold;
-}
-
-.note-card h3{
-    font-family:'Playfair Display',serif;
-    margin:15px 0;
-    font-size:23px;
-}
-
-.note-card p{
-    color:var(--muted);
-    line-height:1.8;
-    font-size:14px;
-}
-
-/* SUMMARY */
-
-.summary{
-    background:#e9eee7;
-}
-
-.summary-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-.summary-card{
-    background:white;
-    padding:28px;
-    border-radius:9px;
-}
-
-.summary-card h3{
-    font-family:'Playfair Display',serif;
-    font-size:23px;
-    margin:13px 0;
-}
-
-.summary-card p{
-    color:var(--muted);
-    line-height:1.8;
-    font-size:14px;
-}
-
-.summary-card strong{
-    display:block;
-    color:var(--green);
-    margin-top:17px;
-    font-size:13px;
-}
-
-/* READING COLLECTION */
-
-.collection{
-    background:#fffefa;
-}
-
-.collection-tools{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:30px;
-}
-
-.collection-tools input{
-    flex:1;
-    min-width:220px;
-    padding:13px 16px;
-    border:1px solid #ddd8ca;
-    border-radius:5px;
-    outline:none;
-    background:white;
-}
-
-.filter-btn{
-    padding:12px 17px;
-    background:#efeee6;
-    border:0;
-    border-radius:5px;
-    color:var(--green);
-}
-
-.filter-btn.active{
-    background:var(--green);
-    color:white;
-}
-
-.progress-area{
-    margin-top:20px;
-    background:#f1f2e9;
-    padding:24px;
-    border-radius:8px;
-}
-
-.progress-area h3{
-    font-family:'Playfair Display',serif;
-    margin-bottom:10px;
-}
-
-.progress-bar{
-    height:9px;
-    background:#d8dfd4;
-    border-radius:20px;
-    overflow:hidden;
-    margin-top:15px;
-}
-
-.progress-fill{
-    height:100%;
-    width:65%;
-    background:var(--green);
-    border-radius:20px;
-}
-
-/* FOOTER */
-
-footer{
-    background:var(--deep);
-    color:#e5e9e1;
-    text-align:center;
-    padding:45px 20px;
-}
-
-footer h2{
-    font-family:'Playfair Display',serif;
-    margin-bottom:12px;
-}
-
-footer p{
-    color:#c1cec3;
-    font-size:13px;
-    line-height:1.8;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px){
-    .world-grid,.book-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-@media(max-width:650px){
-    .container{
-        width:92%;
-    }
-
-    .hero{
-        min-height:400px;
-    }
-
-    .world-grid,.book-grid,
-    .note-grid,.summary-grid{
-        grid-template-columns:1fr;
-    }
-
-    .library-section{
-        padding:55px 0;
-    }
-
-    .intro{
-        padding-top:55px;
-    }
-
-    .book-cover{
-        height:260px;
-    }
-}
+:root{--green:#214b39;--deep:#123326;--leaf:#64866b;--gold:#c49a5a;--cream:#f7f4eb;--paper:#fffefa;--ink:#26362d;--muted:#718076;--line:#e8e1d3;--soft:#edf1e9;--shadow:0 18px 50px #1c382018}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:85px}body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}body.dark{--cream:#101b17;--paper:#182720;--ink:#edf1e9;--muted:#b2c0b5;--line:#304338;--soft:#22352a;--shadow:0 18px 50px #0005}body.dark .intro,body.dark .notes,body.dark .collection{background:var(--paper)}body.dark .addicted{background:#14231c}body.dark .summary{background:#1d3025}body.dark .world-card,body.dark .book-card,body.dark .summary-card{background:#1b2b23;border-color:var(--line)}body.dark .note-card{background:#22352a}body.dark .progress-area{background:#22352a}body.dark input,body.dark select{background:#17251e;color:var(--ink);border-color:var(--line)}
+button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.container{width:min(1160px,91%);margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:50;padding:0 4.5%;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;min-width:max-content}.brand-mark{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e5c88f,#a97b3f);color:#173629;font-size:22px;box-shadow:0 5px 16px #9b784533}.brand strong{font:700 20px "Playfair Display",serif;color:var(--green)}body.dark .brand strong{color:#dce9dc}.brand small{display:block;font-size:9px;letter-spacing:2.2px;color:var(--muted);text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:var(--muted)}.navlinks a:hover{color:var(--gold)}.navtools{display:flex;gap:8px;align-items:center}.tool-btn,.menu-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:30px;padding:9px 12px;font-size:12px;font-weight:700}.menu-btn{display:none}.hero{position:relative;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(90deg,#102f24f5 0%,#163b2ddd 52%,#173b2e75 100%),url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1900") center/cover}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #e8d5a433;border-radius:50%;width:520px;height:520px;right:-110px;top:50px;animation:orbit 28s linear infinite}.hero:after{width:390px;height:390px;right:-45px;top:115px;animation-direction:reverse}.hero-content{position:relative;z-index:2;padding:90px 0;max-width:760px;animation:rise .9s both}.eyebrow,.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:800 clamp(43px,7vw,78px)/1.08 "Playfair Display",serif;margin:20px 0}.hero h1 em{color:#e6c58d;font-weight:500}.hero p{max-width:650px;color:#e3ece5;font-size:16px;line-height:1.9}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:5px;padding:13px 20px;font-weight:700;font-size:13px;transition:.25s}.btn-primary{background:var(--gold);color:#173629}.btn-outline{border:1px solid #ffffff88;color:white;background:#ffffff12}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0002}.hero-note{margin-top:35px;color:#d4e0d6;font-size:12px;letter-spacing:1px}.floating-book{position:absolute;right:13%;bottom:9%;width:170px;height:225px;background:linear-gradient(135deg,#d8bd8d,#8b613a);border:8px solid #f1e2c3;box-shadow:18px 18px 0 #0003;transform:rotate(8deg);display:grid;place-items:center;text-align:center;color:#3b2b1b;font:700 21px "Playfair Display",serif;animation:float 5s ease-in-out infinite}.floating-book span{font-size:10px;letter-spacing:2px;display:block}
+.intro{text-align:center;padding:88px 15px 35px}.intro h2,.section-heading h2{font:700 clamp(30px,4vw,45px)/1.2 "Playfair Display",serif;color:var(--green);margin:12px 0}body.dark .intro h2,body.dark .section-heading h2{color:#dbe9dd}.intro p{max-width:740px;margin:auto;color:var(--muted)}.world-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:35px 0 85px}.world-card{padding:27px 23px;background:var(--paper);border:1px solid var(--line);border-radius:12px;transition:.3s;position:relative;overflow:hidden}.world-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#c49a5a12;right:-35px;bottom:-40px}.world-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}.world-icon{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:23px;margin-bottom:18px}.world-card h3{font:700 21px "Playfair Display",serif;margin-bottom:8px}.world-card p{font-size:13px;color:var(--muted);line-height:1.8}.world-card a{display:inline-block;margin-top:15px;font-size:12px;color:var(--green);font-weight:700}body.dark .world-card a{color:#d5bd8b}
+.library-section{padding:78px 0}.addicted{background:#f0eee5}.notes,.collection{background:var(--paper)}.summary{background:#e9eee7}.section-heading{margin-bottom:30px}.section-heading p{max-width:720px;color:var(--muted);line-height:1.8}.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}.book-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.3s;position:relative}.book-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}.book-cover{height:230px;width:100%;object-fit:cover;background:var(--soft);display:block}.book-info{padding:19px}.book-category{font-size:10px;color:var(--gold);letter-spacing:1.8px;font-weight:700;text-transform:uppercase}.book-info h3{font:700 20px "Playfair Display",serif;margin:8px 0 5px}.book-info p{font-size:12px;color:var(--muted);line-height:1.7;min-height:43px}.book-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:10px}.book-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.read-btn{background:var(--green);color:white;border:0;border-radius:4px;padding:9px 13px;font-size:11px;font-weight:700}.fav-btn{border:0;background:#f4eee4;color:#8a6045;border-radius:4px;padding:8px 11px;font-size:17px}.fav-btn.saved{color:#c14f55;background:#fbe8e7}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{font-size:11px;padding:7px 12px;border-radius:30px;background:var(--soft);color:var(--green);font-weight:700}body.dark .tag{color:#e2d1ad}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.note-card{padding:27px;background:#f8f5ec;border-left:4px solid var(--gold);border-radius:6px;transition:.25s}.note-card:hover{transform:translateY(-5px)}.note-card span{font-size:10px;color:var(--gold);letter-spacing:1.5px;font-weight:700}.note-card h3{font:700 21px "Playfair Display",serif;margin:12px 0}.note-card p{font-size:13px;color:var(--muted);line-height:1.8}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.summary-card{background:var(--paper);padding:26px;border-radius:9px;border:1px solid var(--line)}.summary-card h3{font:700 22px "Playfair Display",serif;margin:10px 0}.summary-card p{font-size:13px;color:var(--muted);line-height:1.8}.summary-card strong{display:block;color:var(--green);font-size:12px;margin-top:15px}body.dark .summary-card strong{color:#d9c28f}
+.collection-tools{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:25px}.collection-tools input,.collection-tools select{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);outline:none}.filter-btn{border:0;background:var(--soft);color:var(--green);border-radius:5px;padding:10px 14px;font-size:11px;font-weight:700}.filter-btn.active{background:var(--green);color:white}.progress-area{margin-top:35px;background:#f0f2e9;padding:27px;border-radius:9px}.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.progress-area h3{font:700 23px "Playfair Display",serif}.progress-area p{font-size:13px;color:var(--muted)}.progress-controls{display:flex;gap:9px;align-items:center;margin-top:15px}.progress-controls input{width:85px;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}.progress-bar{height:10px;background:#d8dfd4;border-radius:20px;overflow:hidden;margin-top:17px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#557b5c,#c49a5a);border-radius:20px;transition:width .6s}.progress-stats{font-size:12px;color:var(--muted);margin-top:9px}
+.feature-band{padding:78px 0;background:linear-gradient(120deg,#183c2e,#315a43);color:white}.feature-band .section-heading h2{color:white}.feature-band .section-heading p{color:#d5e1d7}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{background:#ffffff10;border:1px solid #ffffff26;padding:26px;border-radius:10px;backdrop-filter:blur(8px)}.feature-card .big{font-size:27px}.feature-card h3{font:700 21px "Playfair Display",serif;margin:10px 0}.feature-card p{font-size:13px;color:#dce7df;line-height:1.8}.feature-card button{margin-top:17px}
+.quote-section{padding:80px 0;text-align:center;background:var(--paper)}.quote-mark{font:700 70px "Playfair Display",serif;color:var(--gold);line-height:.8}.quote-section blockquote{max-width:800px;margin:18px auto;font:italic 27px/1.5 "Playfair Display",serif}.quote-section cite{font-size:12px;color:var(--muted);font-style:normal;letter-spacing:1px}
+.author-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.author-card{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:9px}.author-card .avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:25px;margin-bottom:14px}.author-card h3{font:700 19px "Playfair Display",serif}.author-card p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+.quiz-wrap{display:grid;grid-template-columns:1fr .8fr;gap:25px;align-items:center}.quiz-panel{background:var(--paper);padding:28px;border:1px solid var(--line);border-radius:10px}.quiz-panel h3{font:700 24px "Playfair Display",serif;margin-bottom:10px}.quiz-q{font-weight:700;margin:17px 0 12px}.quiz-options{display:grid;gap:9px}.quiz-options button{text-align:left;border:1px solid var(--line);padding:11px 13px;background:var(--cream);color:var(--ink);border-radius:5px;font-size:13px}.quiz-options button:hover,.quiz-options button.chosen{border-color:var(--gold);background:var(--soft)}.quiz-side{padding:30px;background:var(--soft);border-radius:10px}.quiz-side .big{font-size:42px}.quiz-side h3{font:700 25px "Playfair Display",serif;margin:8px 0}.quiz-side p{font-size:13px;color:var(--muted)}
+footer{background:#102c21;color:#e5ece5;padding:55px 0 25px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.footer-brand{font:700 27px "Playfair Display",serif}.footer-grid p,.footer-grid a{font-size:12px;color:#bdcabe;line-height:2}.footer-grid h4{margin-bottom:12px;color:#e6c58d}.footer-bottom{border-top:1px solid #ffffff20;margin-top:35px;padding-top:18px;text-align:center;font-size:11px;color:#aebdb1}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#06140fbb;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(600px,100%);max-height:88vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:12px;padding:30px;box-shadow:0 25px 80px #0005;animation:rise .25s both}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:14px}.modal-head h2{font:700 27px "Playfair Display",serif}.close-btn{border:0;background:var(--soft);color:var(--ink);border-radius:50%;width:35px;height:35px;font-size:20px}.modal-box p{color:var(--muted);font-size:14px;line-height:1.9}.modal-box .btn{margin-top:18px}.modal-box .preview{background:var(--soft);padding:18px;border-radius:7px;margin-top:15px;font-family:"Playfair Display",serif;line-height:1.9}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}.backtop{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:0;border-radius:50%;background:var(--gold);color:#183629;font-size:18px;box-shadow:var(--shadow);z-index:20}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-15px) rotate(5deg)}}@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.book-grid,.world-grid,.author-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.floating-book{right:7%;width:130px;height:180px}}
+@media(max-width:720px){.topbar{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 5%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.brand strong{font-size:17px}.brand-mark{width:38px;height:38px}.tool-btn{padding:8px 9px}.hero{min-height:570px}.hero-content{padding:75px 0}.hero p{font-size:14px}.floating-book{opacity:.24;right:-15px;bottom:8%}.world-grid,.book-grid,.note-grid,.summary-grid,.feature-grid,.author-grid{grid-template-columns:1fr 1fr}.quiz-wrap{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.world-grid,.book-grid,.note-grid,.summary-grid,.feature-grid,.author-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero{min-height:600px}.section-heading h2{font-size:31px}.library-section{padding:58px 0}.intro{padding-top:60px}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.progress-controls{flex-wrap:wrap}}
 </style>
 </head>
-
 <body>
+<nav class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">✦</span><span><strong>VyomShikhar</strong><small>Read · Think · Grow</small></span></a>
+  <div class="navlinks" id="navLinks">
+    <a href="#home" data-en="Home" data-hi="होम">Home</a><a href="#book-addicted" data-en="Book Library" data-hi="पुस्तकालय">Book Library</a><a href="#novel-notes" data-en="Novel Notes" data-hi="उपन्यास नोट्स">Novel Notes</a><a href="#book-summary" data-en="Summaries" data-hi="सारांश">Summaries</a><a href="#reading-collection" data-en="My Reading" data-hi="मेरी रीडिंग">My Reading</a><a href="#community" data-en="Reader Club" data-hi="रीडर क्लब">Reader Club</a>
+  </div>
+  <div class="navtools"><button class="tool-btn" id="languageBtn" onclick="toggleLanguage()">हिन्दी</button><button class="tool-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
+</nav>
 
-<!-- HERO -->
+<header class="hero" id="home"><div class="container"><div class="hero-content">
+  <div class="eyebrow" data-en="A home for curious minds & passionate readers" data-hi="जिज्ञासु मन और पुस्तक-प्रेमियों का संसार">A home for curious minds & passionate readers</div>
+  <h1 data-en="One more chapter.<br><em>A thousand new worlds.</em>" data-hi="एक और अध्याय।<br><em>हज़ार नई दुनिया।</em>">One more chapter.<br><em>A thousand new worlds.</em></h1>
+  <p data-en="Meet unforgettable characters, travel through centuries, question ideas and discover the books that stay with you long after the final page. From Hindi साहित्य to world classics — your next great read begins here." data-hi="यादगार किरदारों से मिलिए, सदियों का सफ़र कीजिए, विचारों पर सवाल उठाइए और ऐसी किताबें खोजिए जो आख़िरी पन्ने के बाद भी आपके साथ रहें। हिंदी साहित्य से विश्व-प्रसिद्ध क्लासिक्स तक — आपकी अगली शानदार किताब यहीं से शुरू होती है।">Meet unforgettable characters, travel through centuries, question ideas and discover the books that stay with you long after the final page. From Hindi साहित्य to world classics — your next great read begins here.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#book-addicted" data-en="Explore the Library →" data-hi="पुस्तकालय देखें →">Explore the Library →</a><button class="btn btn-outline" onclick="startQuiz()" data-en="Find My Next Read ✦" data-hi="मेरी अगली किताब खोजें ✦">Find My Next Read ✦</button></div>
+  <div class="hero-note" data-en="WORLD LITERATURE · INDIAN CLASSICS · IDEAS THAT LAST" data-hi="विश्व साहित्य · भारतीय क्लासिक्स · सदाबहार विचार">WORLD LITERATURE · INDIAN CLASSICS · IDEAS THAT LAST</div>
+</div></div><div class="floating-book"><div><span>VYOMSHIKHAR</span>THE<br>READER'S<br>JOURNEY</div></div></header>
 
-<header class="hero">
-<div class="container">
-<div class="hero-content">
+<section class="intro container reveal"><div class="section-label" data-en="A universe of literature" data-hi="साहित्य का अनंत संसार">A universe of literature</div><h2 data-en="Where Every Book Opens a New World" data-hi="जहाँ हर किताब एक नई दुनिया खोलती है">Where Every Book Opens a New World</h2><p data-en="A thoughtful reading space for stories, poetry, philosophy, psychology and history. Read for wonder, learn for life, and keep a little curiosity alive every day." data-hi="कहानियों, कविता, दर्शन, मनोविज्ञान और इतिहास के लिए एक खास जगह। आश्चर्य के लिए पढ़ें, जीवन के लिए सीखें और हर दिन अपनी जिज्ञासा को जीवित रखें।">A thoughtful reading space for stories, poetry, philosophy, psychology and history. Read for wonder, learn for life, and keep a little curiosity alive every day.</p></section>
+<section class="container"><div class="world-grid">
+ <article class="world-card reveal"><div class="world-icon">📚</div><h3>Book Addicted</h3><p data-en="Find your next page-turner, from gripping mysteries to life-changing classics." data-hi="रोमांचक रहस्य-कथाओं से जीवन बदलने वाली क्लासिक्स तक, अपनी अगली किताब चुनें।">Find your next page-turner, from gripping mysteries to life-changing classics.</p><a href="#book-addicted">Explore books →</a></article>
+ <article class="world-card reveal"><div class="world-icon">🖋️</div><h3>Novel Notes</h3><p data-en="Go beyond the plot: explore characters, symbols, themes and big questions." data-hi="कहानी से आगे बढ़ें: किरदारों, प्रतीकों, विषयों और बड़े सवालों को समझें।">Go beyond the plot: explore characters, symbols, themes and big questions.</p><a href="#novel-notes">Read between lines →</a></article>
+ <article class="world-card reveal"><div class="world-icon">🎧</div><h3>Audio & Summaries</h3><p data-en="Revisit key ideas with concise reading notes and listen-aloud support." data-hi="संक्षिप्त नोट्स और टेक्स्ट सुनने की सुविधा से मुख्य विचार समझें।">Revisit key ideas with concise reading notes and listen-aloud support.</p><a href="#book-summary">Explore summaries →</a></article>
+ <article class="world-card reveal"><div class="world-icon">🏛️</div><h3>Reader's Club</h3><p data-en="Set a reading goal, save favourites and make reading a joyful habit." data-hi="रीडिंग लक्ष्य बनाएं, पसंदीदा किताबें सहेजें और पढ़ने को आनंदमय आदत बनाएं।">Set a reading goal, save favourites and make reading a joyful habit.</p><a href="#community">Join the journey →</a></article>
+</div></section>
 
-<div class="eyebrow">The Art of Reading & Knowledge</div>
+<section class="library-section addicted" id="book-addicted"><div class="container">
+ <div class="section-heading reveal"><div class="section-label" data-en="Handpicked for curious readers" data-hi="जिज्ञासु पाठकों के लिए चुनी हुई किताबें">Handpicked for curious readers</div><h2 data-en="The Book Addict's Shelf" data-hi="बुक एडिक्ट की किताबों की दुनिया">The Book Addict's Shelf</h2><p data-en="A starting shelf across cultures and centuries. Each note is spoiler-free and tells you what kind of reading experience to expect." data-hi="अलग-अलग संस्कृतियों और सदियों की चुनिंदा किताबें। हर परिचय कहानी के रहस्य खोले बिना बताता है कि किताब पढ़ने का अनुभव कैसा होगा।">A starting shelf across cultures and centuries. Each note is spoiler-free and tells you what kind of reading experience to expect.</p><div class="tag-row"><span class="tag">🌍 World Classics</span><span class="tag">🇮🇳 Indian Literature</span><span class="tag">⚡ Quick Reads</span><span class="tag">🧠 Big Ideas</span></div></div>
+ <div class="book-grid" id="featuredBooks"></div>
+</div></section>
 
-<h1>Beyond Books,<br>Into Worlds of Ideas.</h1>
-
-<p>
-Discover extraordinary stories, explore the philosophy
-of great novels, understand powerful ideas and build
-a personal collection of knowledge.
-</p>
-
-<a href="#book-addicted" class="hero-btn">
-Explore Literary World →
-</a>
-
-</div>
-</div>
-</header>
-
-<!-- INTRO -->
-
-<section class="intro container">
-
-<div class="section-label">A Universe of Literature</div>
-
-<h2>Where Every Book Opens a New World</h2>
-
-<p>
-Reading is more than turning pages. It is an exploration
-of imagination, human experience, philosophy and knowledge.
-Welcome to a space created for curious minds and passionate readers.
-</p>
-
-</section>
-
-<!-- FOUR WORLDS -->
-
-<section class="container">
-<div class="world-grid">
-
-<div class="world-card">
-<div class="world-icon">📚</div>
-<h3>Book Addicted</h3>
-<p>Discover remarkable books, inspiring authors and stories worth remembering.</p>
-<a href="#book-addicted">Discover Books →</a>
-</div>
-
-<div class="world-card">
-<div class="world-icon">✍️</div>
-<h3>Novel Notes</h3>
-<p>Explore characters, literary themes, observations and meaningful ideas.</p>
-<a href="#novel-notes">Explore Notes →</a>
-</div>
-
-<div class="world-card">
-<div class="world-icon">📖</div>
-<h3>Book Summary</h3>
-<p>Understand powerful books through concise summaries and essential lessons.</p>
-<a href="#book-summary">Read Summaries →</a>
-</div>
-
-<div class="world-card">
-<div class="world-icon">🏛️</div>
-<h3>Reading Collection</h3>
-<p>Explore a growing collection of literature, knowledge and intellectual works.</p>
-<a href="#reading-collection">View Collection →</a>
-</div>
-
-</div>
-</section>
-
-<!-- BOOK ADDICTED -->
-
-<section class="library-section addicted" id="book-addicted">
-<div class="container">
-
-<div class="section-heading">
-<div class="section-label">For Passionate Readers</div>
-<h2>Book Addicted</h2>
-<p>
-Some books entertain us. Some challenge our beliefs.
-Others change the way we see the world. Discover books
-that deserve a place in your reading journey.
-</p>
-</div>
-
-<div class="book-grid">
-
-<div class="book-card">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/The%20Alchemist-M.jpg" alt="The Alchemist">
-<div class="book-info">
-<span class="book-category">Philosophical Fiction</span>
-<h3>The Alchemist</h3>
-<p>Paulo Coelho · A journey of dreams, destiny and self-discovery.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('The Alchemist','A philosophical journey about following your dreams, discovering your purpose and recognizing the meaning of personal destiny.')">Explore Book</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/1984-M.jpg" alt="1984">
-<div class="book-info">
-<span class="book-category">Dystopian Fiction</span>
-<h3>1984</h3>
-<p>George Orwell · A powerful exploration of surveillance, power and freedom.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('1984','A dystopian novel exploring authoritarianism, surveillance, manipulation of truth and individual freedom.')">Explore Book</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/Siddhartha-M.jpg" alt="Siddhartha">
-<div class="book-info">
-<span class="book-category">Spiritual Fiction</span>
-<h3>Siddhartha</h3>
-<p>Hermann Hesse · An exploration of wisdom, experience and inner peace.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('Siddhartha','A journey of spiritual exploration, self-understanding and the search for wisdom through personal experience.')">Explore Book</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/To%20Kill%20a%20Mockingbird-M.jpg" alt="To Kill a Mockingbird">
-<div class="book-info">
-<span class="book-category">Classic Literature</span>
-<h3>To Kill a Mockingbird</h3>
-<p>Harper Lee · Justice, morality, empathy and human dignity.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('To Kill a Mockingbird','A classic novel examining racial injustice, compassion, moral courage and childhood innocence.')">Explore Book</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- NOVEL NOTES -->
-
-<section class="library-section notes" id="novel-notes">
-<div class="container">
-
-<div class="section-heading">
-<div class="section-label">Read Between the Lines</div>
-<h2>Novel Notes</h2>
-<p>
-A deeper look into the architecture of literature:
-characters, symbolism, themes and the ideas hidden
-within remarkable stories.
-</p>
-</div>
-
+<section class="library-section notes" id="novel-notes"><div class="container"><div class="section-heading reveal"><div class="section-label">Read between the lines</div><h2 data-en="Novel Notes — Think Beyond the Story" data-hi="उपन्यास नोट्स — कहानी से आगे सोचें">Novel Notes — Think Beyond the Story</h2><p data-en="A book becomes richer when we pause, question and connect its ideas with real life. Explore a few lenses for deeper reading." data-hi="जब हम ठहरकर सवाल करते हैं और किताब के विचारों को जीवन से जोड़ते हैं, तो पढ़ने का अनुभव और गहरा हो जाता है।">A book becomes richer when we pause, question and connect its ideas with real life. Explore a few lenses for deeper reading.</p></div>
 <div class="note-grid">
+ <article class="note-card reveal"><span>01 · CHARACTER STUDY</span><h3>The Psychology of Characters</h3><p>What do characters desire? What do they fear? Trace their choices, contradictions and transformations without reducing them to heroes or villains.</p></article>
+ <article class="note-card reveal"><span>02 · THEMES & IDEAS</span><h3>The Question Beneath the Plot</h3><p>Explore freedom, justice, love, ambition, identity and belonging. Ask what the author invites us to consider — and what we might challenge.</p></article>
+ <article class="note-card reveal"><span>03 · SYMBOLISM</span><h3>Meaning Beyond Words</h3><p>Notice recurring objects, places, seasons, colours and images. A symbol can deepen a scene without having only one fixed meaning.</p></article>
+ <article class="note-card reveal"><span>04 · AUTHOR'S WORLD</span><h3>Life Behind the Literature</h3><p>Learn about the author's era, influences and literary choices. Context can illuminate a work, but it should not replace your own reading.</p></article>
+ <article class="note-card reveal"><span>05 · READER'S JOURNAL</span><h3>Thoughts Worth Keeping</h3><p>Save a question, a surprising idea or a line that moved you. Your reading journal becomes a map of how your thinking grows.</p></article>
+ <article class="note-card reveal"><span>06 · CRITICAL THINKING</span><h3>Disagree with the Page</h3><p>Compare interpretations, question assumptions and support your view with evidence from the text. A thoughtful reader is an active reader.</p></article>
+</div></div></section>
 
-<div class="note-card">
-<span>01 · CHARACTER STUDY</span>
-<h3>The Psychology of Characters</h3>
-<p>
-Understand character motivations, emotional conflicts,
-personal transformations and the human behaviour
-that drives a story.
-</p>
-</div>
+<section class="quote-section reveal"><div class="container"><div class="section-label">A little literary pause</div><div class="quote-mark">“</div><blockquote>“There is no friend as loyal as a book.”</blockquote><cite>— ERNEST HEMINGWAY · A WELL-KNOWN ATTRIBUTION</cite><p style="margin-top:20px;color:var(--muted);font-size:12px">A reminder: the best reading is not a race. It is a conversation with ideas.</p></div></section>
 
-<div class="note-card">
-<span>02 · LITERARY THEMES</span>
-<h3>Ideas Behind the Story</h3>
-<p>
-Explore freedom, identity, love, morality, isolation,
-power and the timeless questions that literature raises.
-</p>
-</div>
-
-<div class="note-card">
-<span>03 · SYMBOLISM</span>
-<h3>Meaning Beyond Words</h3>
-<p>
-Discover metaphors, symbols, recurring images and
-hidden meanings that give novels their intellectual depth.
-</p>
-</div>
-
-<div class="note-card">
-<span>04 · AUTHOR'S PERSPECTIVE</span>
-<h3>The Mind Behind the Novel</h3>
-<p>
-Explore an author's philosophy, worldview, historical
-influences and creative approach.
-</p>
-</div>
-
-<div class="note-card">
-<span>05 · MEMORABLE IDEAS</span>
-<h3>Thoughts Worth Keeping</h3>
-<p>
-Collect meaningful observations and reflections
-that remain relevant beyond the final page.
-</p>
-</div>
-
-<div class="note-card">
-<span>06 · CRITICAL THINKING</span>
-<h3>Question the Narrative</h3>
-<p>
-Examine different interpretations, challenge assumptions
-and develop independent literary perspectives.
-</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- BOOK SUMMARY -->
-
-<section class="library-section summary" id="book-summary">
-<div class="container">
-
-<div class="section-heading">
-<div class="section-label">Knowledge in Every Chapter</div>
-<h2>Book Summary</h2>
-<p>
-Explore the central arguments, essential lessons and
-intellectual contributions of influential books.
-</p>
-</div>
-
+<section class="library-section summary" id="book-summary"><div class="container"><div class="section-heading reveal"><div class="section-label">Knowledge in every chapter</div><h2 data-en="Book Bites — Big Ideas, Clearly Told" data-hi="बुक बाइट्स — बड़े विचार, सरल भाषा में">Book Bites — Big Ideas, Clearly Told</h2><p data-en="Short editorial introductions to influential books. Use these as a doorway, not a replacement for the original work." data-hi="प्रभावशाली किताबों का संक्षिप्त परिचय। इन्हें मूल किताब पढ़ने की शुरुआत समझें, उसका विकल्प नहीं।">Short editorial introductions to influential books. Use these as a doorway, not a replacement for the original work.</p></div>
 <div class="summary-grid">
+ <article class="summary-card reveal"><span class="book-category">Habits · Self-development</span><h3>Atomic Habits</h3><p>James Clear presents habits as small behaviours shaped by cues, routines and rewards. The practical focus is on building systems and making desired actions easier to repeat.</p><strong>Key thought: Make progress repeatable.</strong><button class="read-btn" onclick="speakSummary('Atomic Habits. James Clear explores how small behaviours, repeated consistently, can compound over time. Build supportive systems, shape your environment and make useful actions easier to begin.')">▶ Listen to short note</button></article>
+ <article class="summary-card reveal"><span class="book-category">Psychology · Decisions</span><h3>Thinking, Fast and Slow</h3><p>Daniel Kahneman describes fast, intuitive thinking and slower, effortful reasoning, helping readers notice shortcuts and biases in everyday judgments.</p><strong>Key thought: Pause before trusting intuition.</strong><button class="read-btn" onclick="speakSummary('Thinking, Fast and Slow. Daniel Kahneman explains fast intuitive thought and slower deliberate reasoning. The book invites us to notice mental shortcuts and question confident judgments.')">▶ Listen to short note</button></article>
+ <article class="summary-card reveal"><span class="book-category">Philosophy · Reflection</span><h3>Meditations</h3><p>In personal reflections, Marcus Aurelius returns to virtue, duty, mortality and the distinction between what is within our control and what is not.</p><strong>Key thought: Govern your response.</strong><button class="read-btn" onclick="speakSummary('Meditations. Marcus Aurelius reflects on virtue, duty, impermanence and the importance of directing attention toward what lies within our control.')">▶ Listen to short note</button></article>
+ <article class="summary-card reveal"><span class="book-category">History · Humanity</span><h3>Sapiens</h3><p>Yuval Noah Harari offers a broad interpretation of human history, focusing on cooperation, shared stories, institutions and the development of societies.</p><strong>Key thought: Shared stories shape societies.</strong><button class="read-btn" onclick="speakSummary('Sapiens. Yuval Noah Harari surveys human history and considers how shared beliefs, cooperation and institutions have shaped societies.')">▶ Listen to short note</button></article>
+ <article class="summary-card reveal"><span class="book-category">Fable · Literature</span><h3>The Little Prince</h3><p>Antoine de Saint-Exupéry's poetic tale invites reflection on friendship, care, responsibility and the difference between appearance and meaning.</p><strong>Key thought: Look with care, not only sight.</strong><button class="read-btn" onclick="speakSummary('The Little Prince. Antoine de Saint-Exupéry offers a poetic reflection on friendship, responsibility, love and the ways adults can lose sight of what matters.')">▶ Listen to short note</button></article>
+ <article class="summary-card reveal"><span class="book-category">Memoir · Meaning</span><h3>Man's Search for Meaning</h3><p>Viktor Frankl reflects on suffering, inner freedom and the human search for meaning, drawing on his experiences and psychological work.</p><strong>Key thought: Meaning can guide resilience.</strong><button class="read-btn" onclick="speakSummary('Man’s Search for Meaning. Viktor Frankl reflects on suffering, responsibility and the human search for meaning, emphasizing the importance of purpose.')">▶ Listen to short note</button></article>
+</div></div></section>
 
-<div class="summary-card">
-<span class="book-category">Personal Development</span>
-<h3>Atomic Habits</h3>
-<p>
-Small improvements, repeated consistently, can create
-remarkable long-term change. The book explores how
-systems, environment and identity influence habits.
-</p>
-<strong>Key Insight: Small actions shape big outcomes.</strong>
-</div>
+<section class="library-section" id="authors"><div class="container"><div class="section-heading reveal"><div class="section-label">Meet the minds behind the pages</div><h2 data-en="Author Spotlight" data-hi="लेखक विशेष">Author Spotlight</h2><p data-en="A first introduction to writers whose works continue to invite readers into new worlds." data-hi="उन लेखकों से परिचय जिनकी रचनाएँ आज भी पाठकों को नई दुनिया में आमंत्रित करती हैं।">A first introduction to writers whose works continue to invite readers into new worlds.</p></div>
+<div class="author-grid">
+ <article class="author-card reveal"><div class="avatar">🎭</div><h3>William Shakespeare</h3><p>English playwright and poet. Known for tragedies, comedies and histories that explore ambition, love, jealousy and power. Start with <em>Macbeth</em> or <em>Twelfth Night</em>.</p></article>
+ <article class="author-card reveal"><div class="avatar">🪶</div><h3>Munshi Premchand</h3><p>Hindi-Urdu fiction writer whose stories examine rural life, social inequality and human dignity. Begin with <em>Godaan</em> or the short story <em>Kafan</em>.</p></article>
+ <article class="author-card reveal"><div class="avatar">🌸</div><h3>Mahadevi Verma</h3><p>Major voice of Chhayavaad, celebrated for lyrical sensitivity and prose. Explore <em>Yama</em> and her reflective prose collection <em>श्रृंखला की कड़ियाँ</em>.</p></article>
+ <article class="author-card reveal"><div class="avatar">📜</div><h3>Leo Tolstoy</h3><p>Russian novelist known for moral and psychological depth. His major works include <em>War and Peace</em> and <em>Anna Karenina</em>.</p></article>
+</div></div></section>
 
-<div class="summary-card">
-<span class="book-category">Psychology</span>
-<h3>Thinking, Fast and Slow</h3>
-<p>
-Daniel Kahneman examines two modes of thinking:
-fast intuitive judgments and slower deliberate reasoning,
-revealing how human decisions can be biased.
-</p>
-<strong>Key Insight: Question your first judgment.</strong>
-</div>
+<section class="feature-band" id="community"><div class="container"><div class="section-heading reveal"><div class="section-label">Make reading a living habit</div><h2 data-en="Your Reading Life, Made Richer" data-hi="आपकी पढ़ने की दुनिया, और समृद्ध">Your Reading Life, Made Richer</h2><p data-en="Small interactive tools to help you begin, continue and share your reading journey." data-hi="अपनी पढ़ने की यात्रा शुरू करने, जारी रखने और साझा करने के लिए छोटे उपयोगी टूल।">Small interactive tools to help you begin, continue and share your reading journey.</p></div>
+<div class="feature-grid">
+ <article class="feature-card reveal"><div class="big">🎯</div><h3>Annual Reading Challenge</h3><p>Choose 20, 30 or 50 books. Track completed books below, celebrate consistency and remember: your pace is your own.</p><button class="btn btn-primary" onclick="document.querySelector('#reading-collection').scrollIntoView({behavior:'smooth'})">Set my goal</button></article>
+ <article class="feature-card reveal"><div class="big">💬</div><h3>Community Book Club</h3><p>Monthly reading circles, spoiler-marked discussions, character debates and thoughtful questions. Start a discussion with a friend or local reading group.</p><button class="btn btn-outline" onclick="showInfo('Reader Club','This starter website includes a Reader Club concept. To make public discussions work across visitors, connect a forum service or build a secure backend with user accounts, moderation and database storage.')">How it works</button></article>
+ <article class="feature-card reveal"><div class="big">📖</div><h3>First-Page Preview</h3><p>Try a short public-domain opening before choosing a classic. Read a few lines and see whether the author's voice speaks to you.</p><button class="btn btn-outline" onclick="showPreview()">Open a sample</button></article>
+</div></div></section>
 
-<div class="summary-card">
-<span class="book-category">Philosophy</span>
-<h3>Meditations</h3>
-<p>
-Marcus Aurelius reflects on self-discipline, virtue,
-mortality and the importance of focusing on what
-lies within our control.
-</p>
-<strong>Key Insight: Master your response to life.</strong>
-</div>
+<section class="library-section collection" id="reading-collection"><div class="container"><div class="section-heading reveal"><div class="section-label">Your personal literary archive</div><h2 data-en="Explore the Reading Collection" data-hi="अपना रीडिंग कलेक्शन खोजें">Explore the Reading Collection</h2><p data-en="Search by title, author or mood. Filter the shelf, save favourites and build a reading list on this device." data-hi="शीर्षक, लेखक या रुचि से खोजें। किताबें फ़िल्टर करें, पसंदीदा सहेजें और इस डिवाइस पर अपनी सूची बनाएं।">Search by title, author or mood. Filter the shelf, save favourites and build a reading list on this device.</p></div>
+<div class="collection-tools"><input id="searchBook" type="search" placeholder="Search books, authors, genres..." oninput="renderCollection()"><select id="moodFilter" onchange="renderCollection()"><option value="all">All moods & genres</option><option value="Fiction">Fiction</option><option value="Mystery">Mystery</option><option value="Philosophy">Philosophy</option><option value="Psychology">Psychology</option><option value="Hindi">Hindi Literature</option><option value="Classic">World Classics</option><option value="Non-fiction">Non-fiction</option></select><button class="filter-btn active" id="allBtn" onclick="showFavourites(false)">All books</button><button class="filter-btn" id="favBtn" onclick="showFavourites(true)">♥ Favourites</button></div>
+<div class="book-grid" id="collectionGrid"></div>
+<div class="progress-area"><div class="progress-top"><div><h3>📚 My Reading Journey</h3><p>Every finished book is a step towards a wider perspective.</p></div><span class="tag" id="progressLabel">0% complete</span></div><div class="progress-controls"><label for="goalInput">Yearly goal</label><input id="goalInput" type="number" min="1" max="365" value="20"><label for="doneInput">Books finished</label><input id="doneInput" type="number" min="0" max="365" value="0"><button class="read-btn" onclick="updateProgress()">Update progress</button></div><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="progress-stats" id="progressStats">0 of 20 books completed. One page at a time.</div></div>
+</div></section>
 
-<div class="summary-card">
-<span class="book-category">Social Thought</span>
-<h3>Sapiens</h3>
-<p>
-Yuval Noah Harari explores human history, shared beliefs,
-societies and the forces that shaped civilization.
-</p>
-<strong>Key Insight: Shared ideas shape human societies.</strong>
-</div>
+<section class="library-section" id="quiz"><div class="container"><div class="quiz-wrap"><div class="quiz-panel reveal"><div class="section-label">A five-question book match</div><h3>Find Your Next Read ✦</h3><p style="font-size:13px;color:var(--muted)">Choose what sounds most like you. At the end, get a reading direction.</p><div id="quizArea"></div><div style="display:flex;gap:10px;margin-top:18px"><button class="read-btn" id="quizNext" onclick="nextQuestion()">Next question →</button><button class="filter-btn" onclick="startQuiz()">Restart</button></div><div id="quizResult" style="margin-top:15px;font-weight:700;color:var(--green)"></div></div><aside class="quiz-side reveal"><div class="big">🔎</div><h3>Not sure what to read?</h3><p>Tell us your mood, not your reading level. A gripping mystery, a thoughtful classic or a short reflective read can all be a perfect next choice.</p></aside></div></div></section>
 
-<div class="summary-card">
-<span class="book-category">Literature</span>
-<h3>The Little Prince</h3>
-<p>
-A poetic exploration of childhood, relationships,
-love and the importance of seeing beyond appearances.
-</p>
-<strong>Key Insight: What matters is not always visible.</strong>
-</div>
+<footer><div class="container"><div class="footer-grid"><div><div class="footer-brand">VyomShikhar Literary World</div><p style="max-width:360px;margin-top:12px">A welcoming corner for readers of Hindi and English literature. Read deeply. Think freely. Explore endlessly.</p></div><div><h4>Explore</h4><p><a href="#book-addicted">Book Addicted</a><br><a href="#novel-notes">Novel Notes</a><br><a href="#book-summary">Book Bites</a><br><a href="#authors">Author Spotlight</a></p></div><div><h4>Keep Reading</h4><p><a href="#reading-collection">Reading Collection</a><br><a href="#quiz">Find Your Next Read</a><br><a href="#community">Reader Club</a><br><a href="#home">Back to top ↑</a></p></div></div><div class="footer-bottom">© 2026 VyomShikhar · Read · Think · Grow · Made for curious minds</div></div></footer>
 
-<div class="summary-card">
-<span class="book-category">Existential Thought</span>
-<h3>Man's Search for Meaning</h3>
-<p>
-Viktor Frankl reflects on suffering, responsibility
-and the human search for meaning even in difficult
-circumstances.
-</p>
-<strong>Key Insight: Meaning can sustain the human spirit.</strong>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- READING COLLECTION -->
-
-<section class="library-section collection" id="reading-collection">
-<div class="container">
-
-<div class="section-heading">
-<div class="section-label">Your Literary Archive</div>
-<h2>Reading Collection</h2>
-<p>
-A curated collection of books across different disciplines,
-from timeless literature to modern intellectual thought.
-</p>
-</div>
-
-<div class="collection-tools">
-
-<input type="text" id="searchBook"
-placeholder="Search books, authors or categories..."
-oninput="filterBooks()">
-
-<button class="filter-btn active" onclick="setFilter('all',this)">All</button>
-<button class="filter-btn" onclick="setFilter('Fiction',this)">Fiction</button>
-<button class="filter-btn" onclick="setFilter('Psychology',this)">Psychology</button>
-<button class="filter-btn" onclick="setFilter('Philosophy',this)">Philosophy</button>
-<button class="filter-btn" onclick="setFilter('History',this)">History</button>
-
-</div>
-
-<div class="book-grid" id="collectionGrid">
-
-<div class="book-card" data-category="Fiction">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/Pride%20and%20Prejudice-M.jpg" alt="Pride and Prejudice">
-<div class="book-info">
-<span class="book-category">Fiction</span>
-<h3>Pride and Prejudice</h3>
-<p>Jane Austen · Society, relationships and human nature.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('Pride and Prejudice','A classic exploration of love, social expectations, pride and personal judgment.')">Read Details</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card" data-category="Psychology">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/Influence-M.jpg" alt="Influence">
-<div class="book-info">
-<span class="book-category">Psychology</span>
-<h3>Influence</h3>
-<p>Robert Cialdini · The psychology of persuasion.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('Influence','An examination of the psychological principles behind persuasion and decision-making.')">Read Details</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card" data-category="Philosophy">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/Republic-M.jpg" alt="The Republic">
-<div class="book-info">
-<span class="book-category">Philosophy</span>
-<h3>The Republic</h3>
-<p>Plato · Justice, truth and the ideal society.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('The Republic','Plato explores justice, political philosophy, education and the nature of an ideal society.')">Read Details</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-<div class="book-card" data-category="History">
-<img class="book-cover" src="https://covers.openlibrary.org/b/title/The%20Story%20of%20Civilization-M.jpg" alt="The Story of Civilization">
-<div class="book-info">
-<span class="book-category">History</span>
-<h3>The Story of Civilization</h3>
-<p>Will Durant · A broad exploration of human civilization.</p>
-<div class="book-actions">
-<button class="read-btn" onclick="showDetails('The Story of Civilization','A sweeping historical series examining civilizations, cultures, ideas and human progress.')">Read Details</button>
-<button class="fav-btn" onclick="favorite(this)">♡</button>
-</div>
-</div>
-</div>
-
-</div>
-
-<div class="progress-area">
-<h3>Your Reading Journey</h3>
-<p>Every page is a step towards a wider perspective.</p>
-<div class="progress-bar">
-<div class="progress-fill"></div>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-<h2>VyomShikhar Literary World</h2>
-<p>
-Read deeply. Think freely. Explore endlessly.
-<br><br>
-© 2026 VyomShikhar. All Rights Reserved.
-</p>
-</footer>
-
-<!-- BOOK DETAILS POPUP -->
-
-<div id="bookModal" style="
-display:none;
-position:fixed;
-inset:0;
-background:#0009;
-z-index:9999;
-align-items:center;
-justify-content:center;
-padding:20px;">
-
-<div style="
-background:#fffefa;
-max-width:500px;
-width:100%;
-padding:35px;
-border-radius:12px;">
-
-<h2 id="modalTitle" style="
-font-family:'Playfair Display',serif;
-margin-bottom:15px;"></h2>
-
-<p id="modalDescription" style="
-line-height:1.8;
-color:#687269;"></p>
-
-<button class="read-btn"
-style="margin-top:25px;"
-onclick="closeModal()">Close</button>
-
-</div>
-</div>
+<div class="modal" id="infoModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Book details</h2><button class="close-btn" onclick="closeModal()">×</button></div><p id="modalText"></p><div class="preview" id="modalPreview" style="display:none"></div><button class="btn btn-primary" onclick="closeModal()">Close</button></div></div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
 <script>
-
-// BOOK DETAILS
-
-function showDetails(title,description){
-document.getElementById("modalTitle").textContent=title;
-document.getElementById("modalDescription").textContent=description;
-document.getElementById("bookModal").style.display="flex";
-}
-
-function closeModal(){
-document.getElementById("bookModal").style.display="none";
-}
-
-document.getElementById("bookModal").addEventListener("click",function(e){
-if(e.target===this){
-closeModal();
-}
-});
-
-// FAVOURITE
-
-function favorite(button){
-
-if(button.textContent==="♡"){
-button.textContent="♥";
-button.style.color="#b44b4b";
-}else{
-button.textContent="♡";
-button.style.color="#7c5940";
-}
-
-}
-
-// COLLECTION FILTER
-
-let currentFilter="all";
-
-function setFilter(category,button){
-
-currentFilter=category;
-
-document.querySelectorAll(".filter-btn").forEach(btn=>{
-btn.classList.remove("active");
-});
-
-button.classList.add("active");
-
-filterBooks();
-
-}
-
-function filterBooks(){
-
-let search=document.getElementById("searchBook").value.toLowerCase();
-
-let cards=document.querySelectorAll("#collectionGrid .book-card");
-
-cards.forEach(card=>{
-
-let category=card.dataset.category;
-let content=card.textContent.toLowerCase();
-
-let categoryMatch=
-currentFilter==="all" || category===currentFilter;
-
-let searchMatch=content.includes(search);
-
-card.style.display=
-categoryMatch && searchMatch ? "block":"none";
-
-});
-
-}
-
+const books=[
+{title:"The Alchemist",author:"Paulo Coelho",genre:"Philosophy",mood:"Dreams & self-discovery",time:"3–5 hours",desc:"A reflective journey about listening to your hopes, searching for purpose and learning from the road itself.",category:"Philosophical Fiction",cover:"https://covers.openlibrary.org/b/title/The%20Alchemist-M.jpg"},
+{title:"1984",author:"George Orwell",genre:"Classic",mood:"Dark & thought-provoking",time:"5–7 hours",desc:"A landmark dystopian novel that asks urgent questions about surveillance, language, power and truth.",category:"Dystopian Classic",cover:"https://covers.openlibrary.org/b/title/1984-M.jpg"},
+{title:"Siddhartha",author:"Hermann Hesse",genre:"Philosophy",mood:"Quiet & reflective",time:"3–4 hours",desc:"A concise philosophical novel about experience, inner understanding and the search for wisdom.",category:"Spiritual Fiction",cover:"https://covers.openlibrary.org/b/title/Siddhartha-M.jpg"},
+{title:"To Kill a Mockingbird",author:"Harper Lee",genre:"Classic",mood:"Moving & humane",time:"6–8 hours",desc:"A moving classic about justice, empathy, conscience and the difficult work of seeing others clearly.",category:"Classic Literature",cover:"https://covers.openlibrary.org/b/title/To%20Kill%20a%20Mockingbird-M.jpg"},
+{title:"Pride and Prejudice",author:"Jane Austen",genre:"Fiction",mood:"Witty & romantic",time:"6–8 hours",desc:"Sharp social observation, lively dialogue and a timeless study of first impressions and relationships.",category:"Classic Fiction",cover:"https://covers.openlibrary.org/b/title/Pride%20and%20Prejudice-M.jpg"},
+{title:"The Little Prince",author:"Antoine de Saint-Exupéry",genre:"Fiction",mood:"Short & thoughtful",time:"1–2 hours",desc:"A beautifully compact fable about friendship, care, imagination and what gives life meaning.",category:"Short Classic",cover:"https://covers.openlibrary.org/b/title/The%20Little%20Prince-M.jpg"},
+{title:"The Murder of Roger Ackroyd",author:"Agatha Christie",genre:"Mystery",mood:"Gripping mystery",time:"4–6 hours",desc:"A celebrated detective mystery built around careful observation and the pleasures of puzzling things out.",category:"Mystery",cover:"https://covers.openlibrary.org/b/title/The%20Murder%20of%20Roger%20Ackroyd-M.jpg"},
+{title:"Animal Farm",author:"George Orwell",genre:"Classic",mood:"Short & political",time:"1–2 hours",desc:"A compact political allegory about power, slogans, inequality and the corruption of ideals.",category:"Political Satire",cover:"https://covers.openlibrary.org/b/title/Animal%20Farm-M.jpg"},
+{title:"Godaan",author:"Munshi Premchand",genre:"Hindi",mood:"Social & emotional",time:"8–10 hours",desc:"A major Hindi novel portraying rural society, economic pressures, dignity and the complexity of human relationships.",category:"Hindi Classic",cover:"https://covers.openlibrary.org/b/title/Godaan-M.jpg"},
+{title:"Nirmala",author:"Munshi Premchand",genre:"Hindi",mood:"Social reflection",time:"5–7 hours",desc:"A socially engaged Hindi novel that examines marriage, dowry, trust and the pressures placed on women.",category:"Hindi Literature",cover:"https://covers.openlibrary.org/b/title/Nirmala-M.jpg"},
+{title:"Yama",author:"Mahadevi Verma",genre:"Hindi",mood:"Lyrical & introspective",time:"2–4 hours",desc:"A landmark poetry collection associated with Chhayavaad, known for its lyrical intensity and inward reflection.",category:"Hindi Poetry",cover:"https://covers.openlibrary.org/b/title/Yama%20Mahadevi%20Verma-M.jpg"},
+{title:"War and Peace",author:"Leo Tolstoy",genre:"Classic",mood:"Epic & immersive",time:"30+ hours",desc:"An expansive novel connecting private lives with history, war, family, moral questions and social change.",category:"Russian Classic",cover:"https://covers.openlibrary.org/b/title/War%20and%20Peace-M.jpg"},
+{title:"Atomic Habits",author:"James Clear",genre:"Non-fiction",mood:"Practical & motivating",time:"5–7 hours",desc:"A practical guide to understanding habit loops, shaping environments and building repeatable systems.",category:"Personal Development",cover:"https://covers.openlibrary.org/b/title/Atomic%20Habits-M.jpg"},
+{title:"Man's Search for Meaning",author:"Viktor E. Frankl",genre:"Psychology",mood:"Deep & meaningful",time:"3–4 hours",desc:"A profound reflection on suffering, purpose and the human search for meaning.",category:"Psychology",cover:"https://covers.openlibrary.org/b/title/Man%27s%20Search%20for%20Meaning-M.jpg"},
+{title:"The Republic",author:"Plato",genre:"Philosophy",mood:"Big questions",time:"8–12 hours",desc:"A foundational philosophical dialogue exploring justice, education, truth and the ideal society.",category:"Philosophy",cover:"https://covers.openlibrary.org/b/title/Republic%20Plato-M.jpg"},
+{title:"The Guide",author:"R. K. Narayan",genre:"Fiction",mood:"Indian fiction",time:"4–6 hours",desc:"An engaging Indian novel about identity, performance, change and the stories people tell about themselves.",category:"Indian English Fiction",cover:"https://covers.openlibrary.org/b/title/The%20Guide%20R%20K%20Narayan-M.jpg"}
+];
+let favs=JSON.parse(localStorage.getItem("vsBookFavs")||"[]"),onlyFav=false,currentLang="en";
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function bookCard(b){let saved=favs.includes(b.title);return `<article class="book-card reveal visible"><img class="book-cover" loading="lazy" src="${b.cover}" alt="Cover of ${escapeHTML(b.title)}" onerror="this.onerror=null;this.src='https://placehold.co/420x560/e9e2d4/34513e?text=Book+Cover'"><div class="book-info"><span class="book-category">${escapeHTML(b.category)}</span><h3>${escapeHTML(b.title)}</h3><p>${escapeHTML(b.author)} · ${escapeHTML(b.desc)}</p><div class="book-meta"><span>⏱ ${escapeHTML(b.time)}</span><span>${escapeHTML(b.mood)}</span></div><div class="book-actions"><button class="read-btn" onclick="showBook('${escapeHTML(b.title)}')">Explore book</button><button class="fav-btn ${saved?'saved':''}" aria-label="Save favourite" onclick="toggleFav('${escapeHTML(b.title)}')">${saved?'♥':'♡'}</button></div></div></article>`}
+function renderFeatured(){document.getElementById("featuredBooks").innerHTML=books.slice(0,4).map(bookCard).join("")}
+function renderCollection(){let q=document.getElementById("searchBook").value.toLowerCase(),g=document.getElementById("moodFilter").value;let list=books.filter(b=>(!onlyFav||favs.includes(b.title))&&(g==="all"||b.genre===g)&&(b.title+" "+b.author+" "+b.desc+" "+b.category+" "+b.mood).toLowerCase().includes(q));document.getElementById("collectionGrid").innerHTML=list.length?list.map(bookCard).join(""):'<p style="color:var(--muted)">No books found. Try another title or filter.</p>';document.getElementById("allBtn").classList.toggle("active",!onlyFav);document.getElementById("favBtn").classList.toggle("active",onlyFav)}
+function toggleFav(t){favs=favs.includes(t)?favs.filter(x=>x!==t):[...favs,t];localStorage.setItem("vsBookFavs",JSON.stringify(favs));renderFeatured();renderCollection()}
+function showFavourites(v){onlyFav=v;renderCollection()}
+function showBook(t){let b=books.find(x=>x.title===t);if(!b)return;showInfo(b.title,`${b.author} · ${b.category} · ${b.time}. ${b.desc} This is a spoiler-free introduction. Check your local library or a legitimate bookseller for the complete book.`)}
+function showInfo(t,d){document.getElementById("modalTitle").textContent=t;document.getElementById("modalText").textContent=d;document.getElementById("modalPreview").style.display="none";document.getElementById("infoModal").classList.add("show")}
+function closeModal(){document.getElementById("infoModal").classList.remove("show")}
+function showPreview(){document.getElementById("modalTitle").textContent="First-page sneak peek · Alice's Adventures in Wonderland";document.getElementById("modalText").textContent="A tiny taste of a public-domain classic. The full text is available through Project Gutenberg.";let p=document.getElementById("modalPreview");p.style.display="block";p.textContent="“Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do...” — Lewis Carroll, Alice's Adventures in Wonderland (1865).";document.getElementById("infoModal").classList.add("show")}
+function updateProgress(){let goal=Math.max(1,Math.min(365,Number(document.getElementById("goalInput").value)||20)),done=Math.max(0,Math.min(goal,Number(document.getElementById("doneInput").value)||0)),pct=Math.round(done/goal*100);document.getElementById("progressFill").style.width=pct+"%";document.getElementById("progressLabel").textContent=pct+"% complete";document.getElementById("progressStats").textContent=`${done} of ${goal} books completed. ${goal-done===0?"Challenge completed — congratulations!":"Keep going, one page at a time."}`;localStorage.setItem("vsProgress",JSON.stringify({goal,done}))}
+function loadProgress(){let p=JSON.parse(localStorage.getItem("vsProgress")||"null");if(p){document.getElementById("goalInput").value=p.goal;document.getElementById("doneInput").value=p.done}updateProgress()}
+function toggleTheme(){document.body.classList.toggle("dark");let d=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("vsDark",d?"1":"0")}
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("open")}
+function toggleLanguage(){currentLang=currentLang==="en"?"hi":"en";document.documentElement.lang=currentLang;document.querySelectorAll("[data-en][data-hi]").forEach(el=>el.innerHTML=el.dataset[currentLang]);document.getElementById("languageBtn").textContent=currentLang==="en"?"हिन्दी":"English";document.getElementById("searchBook").placeholder=currentLang==="en"?"Search books, authors, genres...":"किताब, लेखक या विधा खोजें..."}
+function speakSummary(text){if(!("speechSynthesis" in window)){showInfo("Audio unavailable","Your browser does not support text-to-speech. Try a recent version of Chrome or Edge.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.92;speechSynthesis.speak(u)}
+const questions=[{q:"What mood are you in?",a:[["A mystery to solve","mystery"],["A thoughtful journey","philosophy"],["Something moving and human","classic"],["A practical idea to use","nonfiction"]]},{q:"How much time do you have?",a:[["One evening","short"],["A few days","medium"],["I want an epic journey","long"]]},{q:"Which world interests you most?",a:[["Indian society & stories","indian"],["History, power & politics","classic"],["Mind, habits & behaviour","nonfiction"],["Dreams & meaning","philosophy"]]},{q:"Choose a reading flavour.",a:[["Suspense and surprises","mystery"],["Poetry and reflection","indian"],["Big questions","philosophy"],["Real-life learning","nonfiction"]]},{q:"What do you want to take away?",a:[["A thrilling experience","mystery"],["A new perspective","classic"],["Inner reflection","philosophy"],["Useful tools","nonfiction"]]}];let qi=0,answers=[];
+function startQuiz(){qi=0;answers=[];document.getElementById("quizResult").textContent="";renderQuestion();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+function renderQuestion(){let q=questions[qi];document.getElementById("quizArea").innerHTML=`<div style="font-size:11px;color:var(--gold);font-weight:700">QUESTION ${qi+1} OF 5</div><div class="quiz-q">${q.q}</div><div class="quiz-options">${q.a.map((a,i)=>`<button class="${answers[qi]===a[1]?'chosen':''}" onclick="chooseAnswer('${a[1]}',this)">${a[0]}</button>`).join("")}</div>`;document.getElementById("quizNext").textContent=qi===4?"Find my book ✦":"Next question →"}
+function chooseAnswer(v,el){answers[qi]=v;el.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("chosen"));el.classList.add("chosen")}
+function nextQuestion(){if(!answers[qi]){document.getElementById("quizResult").textContent="Choose one answer to continue.";return}if(qi<4){qi++;renderQuestion();return}let counts={};answers.forEach(a=>counts[a]=(counts[a]||0)+1);let winner=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];let picks={mystery:"The Murder of Roger Ackroyd",philosophy:"Siddhartha",classic:"To Kill a Mockingbird",nonfiction:"Atomic Habits",short:"The Little Prince",medium:"The Alchemist",long:"War and Peace",indian:"Godaan"};let title=picks[winner]||"The Alchemist";document.getElementById("quizResult").innerHTML=`Your reading direction: <strong>${title}</strong> — <button class="read-btn" onclick="showBook('${title}')">Explore recommendation</button>`}
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderFeatured();renderCollection();loadProgress();if(localStorage.getItem("vsDark")==="1"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀"}startQuiz();
 </script>
-
 </body>
 </html>
